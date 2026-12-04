@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   gtest,
   meson,
   nasm,
@@ -21,6 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Elcd//UfC928mFXBwYN3L/+XegZ5aXoa/he/2Qw7YaQ=";
   };
+
+  patches = [
+    # Pass -DX86_ASM to C++ too, so the x86 SIMD kernels are actually used
+    # https://github.com/cisco/openh264/pull/3895
+    (fetchpatch {
+      url = "https://github.com/cisco/openh264/commit/0b001603cb00dee522a18e042d34f5c277f5f7b9.patch";
+      hash = "sha256-imV/Uv7Z0RbPTznMqLGOyxXLZNI9SxGHlaBk6wTZW54=";
+    })
+  ];
 
   outputs = [
     "out"
