@@ -15813,6 +15813,11 @@
     githubId = 1915;
     name = "Asherah Connor";
   };
+  kixelated = {
+    name = "Luke Curley";
+    github = "kixelated";
+    githubId = 432854;
+  };
   kiyotoko = {
     email = "karl.zschiebsch@gmail.com";
     github = "Kiyotoko";
